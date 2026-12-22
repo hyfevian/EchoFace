@@ -1,0 +1,14 @@
+# EchoFace 独立运行依赖（推荐 Python 3.10+）
+# GPU 版 PyTorch 请先按显卡 CUDA 版本安装，例如：
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.1.0
+torchvision>=0.16.0
+opencv-python>=4.8.0
+numpy>=1.24.0
+onnxruntime-gpu>=1.17.0
+insightface>=0.7.3
+librosa>=0.10.0
+scipy>=1.11.0
+tqdm>=4.65.0
+psutil>=5.9.0
+nvidia-ml-py>=12.535.0

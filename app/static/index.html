@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EchoFace — 环境 / 预处理 / 训练监控 / 推理</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></symbol>
+  <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.2"/><path d="M7 2v20M17 2v20M2 12h20M2 7h5M2 17h5M17 17h5M17 7h5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></symbol>
+</svg>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#" onclick="switchTab('env'); return false;">
+      <span class="brand-mark">EF</span>
+      <span class="brand-text">
+        <span class="brand-name">EchoFace</span>
+        <span class="brand-sub">168 / 256 / 328 数字人训练与推理工作台</span>
+      </span>
+    </a>
+    <div class="nav-actions">
+      <span id="nav-gpu" class="gpu-chip" title="GPU 实时利用率">
+        <span class="dot"></span><span id="nav-gpu-text">GPU —</span>
+        <span class="bar"><i id="nav-gpu-bar"></i></span>
+      </span>
+      <a class="nav-cta" href="/manual" target="_blank" title="打开 HTML 使用手册">
+        <svg><use href="#i-folder"/></svg>使用手册
+      </a>
+      <button class="nav-cta" onclick="refreshOverview(true)" title="重新扫描数据集 / 权重 / 视频">
+        <svg><use href="#i-refresh"/></svg>刷新资产
+      </button>
+      <button id="theme-btn" class="icon-btn" onclick="toggleTheme()" aria-label="切换主题" title="切换深浅色">
+        <svg><use href="#i-sun"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">ECHOFACE · ENV → PREPROCESS → TRAIN → INFER</div>
+      <h1 class="hero-title">从环境自检到<span class="accent">口型成片</span>，<br>一条流水线跑完。</h1>
+      <p class="hero-desc">
+        面向 <b>EchoFace 168 / 256 / 328</b> 三条主线的本地工作台：一键检查依赖与模型资产，从视频构建 25fps 数据集，
+        启动训练并实时观察 loss / 学习率 / 显存，最后用任意音频驱动原分辨率贴回推理。
+        所有任务在本地 Python 环境独立执行，产物默认落在 <b>EchoFace/data</b>（可通过 settings.json 切换目录）。
+      </p>
+    </div>
+    <div class="hero-side">
+      <div class="status-tiles">
+        <div class="status-tile"><div class="k">环境</div><div class="v" id="tile-env">未检查</div></div>
+        <div class="status-tile"><div class="k">GPU</div><div class="v" id="tile-gpu">检测中…</div></div>
+        <div class="status-tile"><div class="k">任务</div><div class="v" id="tile-job">空闲</div></div>
+      </div>
+      <div class="hero-note" id="hero-note">
+        <b>提示：</b>1080p 源脸约 200px 时 168 最接近原生、口型最自然；256 是折中，328 适合更大脸。
+      </div>
+    </div>
+  </section>
+
+  <div class="steps" role="tablist" aria-label="工作流步骤">
+    <button class="step" id="step-env" onclick="switchTab('env')" role="tab">
+      <span class="step-dot">1</span>
+      <div><div class="step-name">环境自检</div><div class="step-state" id="step-state-env">检查依赖与模型</div></div>
+    </button>
+    <button class="step" id="step-prep" onclick="switchTab('prep')" role="tab">
+      <span class="step-dot">2</span>
+      <div><div class="step-name">数据预处理</div><div class="step-state" id="step-state-prep">视频 → 25fps 数据集</div></div>
+    </button>
+    <button class="step" id="step-train" onclick="switchTab('train')" role="tab">
+      <span class="step-dot">3</span>
+      <div><div class="step-name">训练与监控</div><div class="step-state" id="step-state-train">实时 loss / 显存</div></div>
+    </button>
+    <button class="step" id="step-infer" onclick="switchTab('infer')" role="tab">
+      <span class="step-dot">4</span>
+      <div><div class="step-name">推理测试</div><div class="step-state" id="step-state-infer">音频驱动成片</div></div>
+    </button>
+  </div>
+
+  <div class="job-banner" id="job-banner">
+    <div class="job-head">
+      <strong>任务状态</strong>
+      <span class="pill" id="job-pill">空闲</span>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-label"><span id="job-stage">就绪</span><span id="job-pct">0%</span></div>
+      <div class="prog-bar"><div class="prog-fill" id="job-fill"></div></div>
+      <div class="job-sub"><span id="job-frame">等待任务启动</span><span id="job-eta"></span></div>
+    </div>
+    <button id="job-stop" class="btn btn-danger btn-sm hidden" onclick="stopJob()">
+      <svg><use href="#i-stop"/></svg>停止任务
+    </button>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="env" onclick="switchTab('env')" role="tab">① 环境自检</button>
+    <button class="tab-btn" data-tab="prep" onclick="switchTab('prep')" role="tab">② 数据预处理</button>
+    <button class="tab-btn" data-tab="train" onclick="switchTab('train')" role="tab">③ 训练与实时监控</button>
+    <button class="tab-btn" data-tab="infer" onclick="switchTab('infer')" role="tab">④ 推理测试</button>
+  </div>
+
+  <!-- ══════════ 环境 ══════════ -->
+  <section id="tab-env" class="tab-pane active" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">01</span>依赖与模型资产检查</div>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <label class="check" style="margin:0;"><input type="checkbox" id="env-fresh"> 强制重检</label>
+            <button class="btn btn-primary btn-sm" id="env-run-btn" onclick="runEnvCheck()">
+              <svg><use href="#i-activity"/></svg>运行自检
+            </button>
+          </div>
+        </div>
+        <div class="env-summary">
+          <div class="env-stat pass"><div class="n" id="env-pass">—</div><div class="l">通过</div></div>
+          <div class="env-stat warn"><div class="n" id="env-warn">—</div><div class="l">警告</div></div>
+          <div class="env-stat fail"><div class="n" id="env-fail">—</div><div class="l">失败</div></div>
+        </div>
+        <div class="hint" id="env-time" style="margin-bottom:10px;">尚未运行检查。检查会验证 torch/CUDA、FFmpeg、NVENC、InsightFace、PFLD、Wav2Lip512 与磁盘空间。</div>
+        <div id="env-list">
+          <div class="empty-state">点击「运行自检」开始环境体检</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">02</span>运行环境概览</div>
+          <span class="tag">SYSTEM</span>
+        </div>
+        <div class="gpu-hero">
+          <div>
+            <div class="gpu-name" id="sys-gpu-name">GPU 检测中…</div>
+            <div class="gpu-sub" id="sys-gpu-sub">—</div>
+          </div>
+          <div class="gpu-pct" id="sys-gpu-util">—</div>
+        </div>
+        <div class="vram-bar"><i id="sys-vram-bar"></i></div>
+        <div class="hint" id="sys-vram" style="margin-top:6px;">显存 —</div>
+        <div class="sys-list" style="margin-top:10px;">
+          <div class="sys-row"><span class="k">Python</span><span class="v" id="sys-python">—</span></div>
+          <div class="sys-row"><span class="k">PyTorch / CUDA</span><span class="v" id="sys-torch">—</span></div>
+          <div class="sys-row"><span class="k">FFmpeg</span><span class="v" id="sys-ffmpeg">—</span></div>
+          <div class="sys-row"><span class="k">NVENC</span><span class="v" id="sys-nvenc">—</span></div>
+          <div class="sys-row"><span class="k">磁盘可用</span><span class="v" id="sys-disk">—</span></div>
+        </div>
+        <div class="section-label">需要处理</div>
+        <div id="env-suggest" class="hint">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 预处理 ══════════ -->
+  <section id="tab-prep" class="tab-pane" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">01</span>从视频构建训练数据集</div>
+          <span class="tag">PREPROCESS</span>
+        </div>
+        <div id="prep-drop" class="dropzone" onclick="document.getElementById('prep-file').click()">
+          <svg class="dz-icon"><use href="#i-upload"/></svg>
+          点击或拖放 <b>.mp4</b> 视频到此处上传
+          <input id="prep-file" type="file" accept="video/*,.mp4,.mov,.mkv,.webm" style="display:none">
+        </div>
+        <label class="field-label">源视频路径 <span class="hint">（上传后自动填入，也可直接粘贴本地路径）</span></label>
+        <input id="prep-video-path" type="text" placeholder="例如 D:\videos\talk.mp4" spellcheck="false">
+        <div class="field-note" id="prep-video-info">尚未选择视频</div>
+
+        <label class="field-label">数据集名称 <span class="hint">（保存到 data/dataset/&lt;name&gt;）</span></label>
+        <input id="prep-name" type="text" placeholder="例如 avatar_01" value="avatar_01" spellcheck="false">
+
+        <div class="section-label">目标分辨率</div>
+        <div class="seg" id="prep-variant-seg">
+          <label class="seg-item checked" data-variant="168">
+            <input type="radio" name="prep-variant" value="168" checked>
+            <div class="t">168 轻量线 <span class="badge">BEST</span></div>
+            <div class="s">crop 168 · inner 160</div>
+          </label>
+          <label class="seg-item" data-variant="256">
+            <input type="radio" name="prep-variant" value="256">
+            <div class="t">256 均衡线 <span class="badge">均衡</span></div>
+            <div class="s">crop 264×264 · inner 256</div>
+          </label>
+          <label class="seg-item " data-variant="328">
+            <input type="radio" name="prep-variant" value="328" >
+            <div class="t">328 高画质线 <span class="badge">HIGH</span></div>
+            <div class="s">crop 328×456 · inner 320×448</div>
+          </label>
+        </div>
+
+        <div id="prep-crop-wrap">
+          <label class="field-label">裁剪几何（328 专用）</label>
+          <select id="prep-crop">
+            <option value="rect" selected>328×456 矩形 — 覆盖下巴与脖子（当前最佳配方）</option>
+            <option value="square">328×328 方形 — 旧配方，便于对照</option>
+          </select>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label class="field-label">抽帧缩放 <span class="hint">1.0 = 原分辨率</span></label>
+            <select id="prep-scale">
+              <option value="1.0" selected>1.0 原始分辨率（画质最佳）</option>
+              <option value="0.75">0.75 省磁盘</option>
+              <option value="0.5">0.5 快速验证</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">最大帧数 <span class="hint">0 = 全部</span></label>
+            <input id="prep-maxframes" type="number" value="0" min="0" step="10">
+          </div>
+        </div>
+
+        <details style="margin-top:14px; border:1px solid var(--border); border-radius:10px; padding:9px 12px; background:var(--surface-2);">
+          <summary style="cursor:pointer; font-weight:650; font-size:12.5px; color:var(--text-2);">高级选项</summary>
+          <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:12px 18px;">
+            <label class="check"><input type="checkbox" id="prep-skip-frames"> 复用已有抽帧</label>
+            <label class="check"><input type="checkbox" id="prep-skip-audio"> 跳过音频</label>
+            <label class="check"><input type="checkbox" id="prep-skip-landmarks"> 跳过关键点</label>
+            <label class="check"><input type="checkbox" id="prep-no-crops"> 不预计算人脸裁剪</label>
+            <label class="check"><input type="checkbox" id="prep-overwrite"> 覆盖同名数据集</label>
+          </div>
+          <div class="field-note" style="margin-top:8px;">
+            预处理 = 25fps 抽帧 + 16kHz 音频 + Wav2Lip512 特征 + InsightFace 检测 + PFLD 110 点 + 328 人脸裁剪预热，
+            完成后会在数据集目录生成关键点质检图 <code>_qc_landmarks.jpg</code>。
+          </div>
+        </details>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="prep-start" onclick="startPreprocess()">
+            <svg><use href="#i-zap"/></svg>开始一键预处理
+          </button>
+          <button class="btn btn-ghost" onclick="switchTab('train')">下一步：训练
+            <svg><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+
+        <div class="section-label" style="margin-top:20px;">预处理流水线</div>
+        <div class="pipe-grid">
+          <div class="pipe-item"><span class="pn">01</span><div><b>25fps 抽帧</b><small>任意源帧率自动对齐 25fps</small></div></div>
+          <div class="pipe-item"><span class="pn">02</span><div><b>音频特征</b><small>16kHz mono + Wav2Lip512.npy</small></div></div>
+          <div class="pipe-item"><span class="pn">03</span><div><b>人脸关键点</b><small>InsightFace 检测 + PFLD 110 点</small></div></div>
+          <div class="pipe-item"><span class="pn">04</span><div><b>裁剪与质检</b><small>328 几何 / 人脸裁剪 / QC 拼图</small></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">02</span>数据集检查器</div>
+          <button class="btn btn-ghost btn-sm" onclick="refreshOverview(true)">刷新列表</button>
+        </div>
+        <label class="field-label">选择已预处理数据集</label>
+        <select id="prep-ds-select"></select>
+        <div class="chips" id="prep-stats"></div>
+        <div class="preview-frame" style="margin-top:12px;">
+          <span class="preview-badge" id="prep-preview-badge">PREVIEW</span>
+          <img id="prep-preview" src="" alt="数据集预览" style="display:none;">
+          <div class="preview-empty" id="prep-preview-empty">选择数据集后显示关键点质检图 / 首帧</div>
+        </div>
+        <table class="meta-table" id="prep-meta" style="margin-top:12px;"></table>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-sm" onclick="openDatasetInTrain()">用该数据集训练
+            <svg><use href="#i-arrow-right"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 训练 ══════════ -->
+  <section id="tab-train" class="tab-pane" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">01</span>训练配置</div>
+          <span class="tag">TRAIN</span>
+        </div>
+        <div class="seg" id="tr-variant-seg">
+          <label class="seg-item checked" data-variant="168">
+            <input type="radio" name="tr-variant" value="168" checked>
+            <div class="t">168 轻量线 <span class="badge">BEST</span></div>
+            <div class="s">≈240 img/s · 5.3GB</div>
+          </label>
+          <label class="seg-item" data-variant="256">
+            <input type="radio" name="tr-variant" value="256">
+            <div class="t">256 均衡线 <span class="badge">均衡</span></div>
+            <div class="s">≈131 img/s · 7.5GB</div>
+          </label>
+          <label class="seg-item " data-variant="328">
+            <input type="radio" name="tr-variant" value="328" >
+            <div class="t">328 高画质线 <span class="badge">HIGH</span></div>
+            <div class="s">≈45 img/s · 10.9GB</div>
+          </label>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label class="field-label">训练数据集</label>
+            <select id="tr-ds"></select>
+          </div>
+          <div>
+            <label class="field-label">运行名称</label>
+            <input id="tr-name" type="text" value="run_328_v12" spellcheck="false">
+          </div>
+        </div>
+        <div class="field-note" id="tr-ds-note">—</div>
+
+        <div class="row3" style="margin-top:4px;">
+          <div><label class="field-label">Epochs</label><input id="tr-epochs" type="number" value="120" min="1" max="2000"></div>
+          <div><label class="field-label">Batch size</label><input id="tr-bs" type="number" value="8" min="1" max="128"></div>
+          <div><label class="field-label">学习率</label><input id="tr-lr" type="number" value="0.0005" step="0.00005" min="0"></div>
+        </div>
+        <div class="row3">
+          <div><label class="field-label">DataLoader workers</label><input id="tr-workers" type="number" value="4" min="0" max="16"></div>
+          <div><label class="field-label">EMA decay <span class="hint">0=关</span></label><input id="tr-ema" type="number" value="0.999" step="0.0005" min="0" max="0.9999"></div>
+          <div><label class="field-label">保存间隔 (epoch)</label><input id="tr-save" type="number" value="5" min="1"></div>
+        </div>
+
+        <details style="margin-top:14px; border:1px solid var(--border); border-radius:10px; padding:9px 12px; background:var(--surface-2);">
+          <summary style="cursor:pointer; font-weight:650; font-size:12.5px; color:var(--text-2);">损失权重（默认已对齐最佳配方）</summary>
+          <div class="row3" style="margin-top:8px;">
+            <div><label class="field-label">嘴部 ROI L1</label><input id="tr-mouth" type="number" value="4.0" step="0.5" min="0"></div>
+            <div><label class="field-label">相邻帧 delta</label><input id="tr-temp" type="number" value="0.5" step="0.1" min="0"></div>
+            <div><label class="field-label">嘴部 temporal</label><input id="tr-temp-mouth" type="number" value="4.0" step="0.5" min="0"></div>
+          </div>
+          <div class="row3">
+            <div><label class="field-label">VGG19 感知</label><input id="tr-percep" type="number" value="0.01" step="0.005" min="0"></div>
+            <div><label class="field-label">采样预览间隔</label><input id="tr-sample" type="number" value="20" min="0"></div>
+            <div><label class="field-label">闭口帧加权</label><input id="tr-close" type="number" value="0" step="0.25" min="0" max="2"></div>
+          </div>
+          <label class="field-label">续训权重（可选，选择后从该 ckpt 继续）</label>
+          <select id="tr-resume"></select>
+          <div class="field-note">
+            328 使用 <code>train_328_modern.py</code>：L1 + 嘴部 ROI + temporal + 感知 + EMA + Cosine；
+            168 使用 <code>train.py</code>。单人训练建议 <b>不开 SyncNet</b>（sync_weight=0）。
+          </div>
+        </details>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="tr-start" onclick="startTrain()">
+            <svg><use href="#i-play"/></svg>开始训练
+          </button>
+          <button class="btn btn-danger" id="tr-stop" onclick="stopJob()">
+            <svg><use href="#i-stop"/></svg>停止
+          </button>
+        </div>
+        <div class="field-note" id="tr-cfg-note">—</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">02</span>实时训练指标</div>
+          <span class="badge-soft" id="train-mode-badge">等待任务</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi lime"><div class="k">EPOCH / 进度</div><div class="v" id="kpi-epoch">—</div><div class="s" id="kpi-epoch-sub">等待中</div></div>
+          <div class="kpi"><div class="k">TOTAL LOSS</div><div class="v" id="kpi-loss">—</div><div class="s" id="kpi-loss-sub">pixel — · mouth —</div></div>
+          <div class="kpi"><div class="k">学习率 / 感知</div><div class="v" id="kpi-lr">—</div><div class="s" id="kpi-percep">percep —</div></div>
+          <div class="kpi blue"><div class="k">吞吐 / ETA</div><div class="v" id="kpi-speed">—</div><div class="s" id="kpi-eta">—</div></div>
+        </div>
+        <div class="kpis" style="margin-top:10px; grid-template-columns:repeat(2,1fr);">
+          <div class="kpi"><div class="k">GPU 实时</div><div class="v" id="kpi-gpu">—</div><div class="s" id="kpi-gpu-sub">—</div></div>
+          <div class="kpi"><div class="k">显存峰值 / 当前</div><div class="v" id="kpi-vram">—</div><div class="s" id="kpi-vram-sub">—</div></div>
+        </div>
+        <div class="out-meta" style="margin-top:12px;">
+          <div class="out-path" id="train-run-path">未选择运行目录</div>
+          <button class="btn btn-ghost btn-sm" onclick="refreshOverview(true)">同步运行列表</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="chart-card">
+        <div class="chart-head">
+          <span class="ct">总损失 / 全图 L1 / 嘴部 L1</span>
+          <div class="legend" id="legend-loss"></div>
+        </div>
+        <canvas id="chart-loss" class="chart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <span class="ct">VGG19 感知损失</span>
+          <div class="legend" id="legend-aux"></div>
+        </div>
+        <canvas id="chart-aux" class="chart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <span class="ct">时序一致性 / 嘴部梯度</span>
+          <div class="legend" id="legend-temp"></div>
+        </div>
+        <canvas id="chart-temp" class="chart"></canvas>
+      </div>
+      <div class="chart-card">
+        <div class="chart-head">
+          <span class="ct">学习率</span>
+          <div class="legend" id="legend-lr"></div>
+        </div>
+        <canvas id="chart-lr" class="chart"></canvas>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">03</span>训练采样预览</div>
+          <span class="tag">SAMPLE</span>
+        </div>
+        <div class="preview-frame">
+          <img id="sample-img" class="sample-img" src="" alt="训练采样" style="display:none;">
+          <div class="preview-empty" id="sample-empty">训练产生 epoch 采样图后在此显示（左：预测，右：真值）</div>
+        </div>
+        <div class="hint" id="sample-meta" style="margin-top:8px;">—</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">04</span>历史运行对比</div>
+          <span class="tag">HISTORY</span>
+        </div>
+        <div class="row2">
+          <div>
+            <label class="field-label">加载历史运行</label>
+            <select id="hist-run"></select>
+          </div>
+          <div>
+            <label class="field-label">对比运行（虚线）</label>
+            <select id="hist-compare"></select>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:12px;">
+          <button class="btn btn-ghost" onclick="loadHistory()">
+            <svg><use href="#i-activity"/></svg>加载曲线
+          </button>
+          <button class="btn btn-ghost" onclick="loadHistory(true)">刷新并加载</button>
+        </div>
+        <div class="hint" id="hist-note" style="margin-top:10px;">选择一个 run，可叠加另一个 run 做对照（虚线）。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 推理 ══════════ -->
+  <section id="tab-infer" class="tab-pane" role="tabpanel">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">01</span>推理配置</div>
+          <span class="tag">INFERENCE</span>
+        </div>
+        <div class="seg" id="inf-variant-seg">
+          <label class="seg-item checked" data-variant="168">
+            <input type="radio" name="inf-variant" value="168" checked>
+            <div class="t">168 管线 <span class="badge">BEST</span></div>
+            <div class="s">inner 160 · native</div>
+          </label>
+          <label class="seg-item" data-variant="256">
+            <input type="radio" name="inf-variant" value="256">
+            <div class="t">256 管线 <span class="badge">均衡</span></div>
+            <div class="s">inner 256 · 方形</div>
+          </label>
+          <label class="seg-item " data-variant="328">
+            <input type="radio" name="inf-variant" value="328" >
+            <div class="t">328 管线 <span class="badge">HIGH</span></div>
+            <div class="s">inner 320 · 矩形</div>
+          </label>
+        </div>
+
+        <div class="row2">
+          <div>
+            <label class="field-label">数据集（提供 landmarks / 音频特征）</label>
+            <select id="inf-ds"></select>
+          </div>
+          <div>
+            <label class="field-label">权重 (.pth)</label>
+            <select id="inf-ckpt"></select>
+          </div>
+        </div>
+
+        <label class="field-label">源视频（贴回原分辨率） <span class="hint">留空 = 用数据集帧循环</span></label>
+        <div style="display:flex; gap:8px;">
+          <select id="inf-source-select" style="flex:1;"></select>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('inf-video-file').click()" title="上传源视频">
+            <svg><use href="#i-upload"/></svg>
+          </button>
+          <input id="inf-video-file" type="file" accept="video/*,.mp4,.mov,.mkv" style="display:none">
+        </div>
+        <input id="inf-source-path" type="text" style="margin-top:6px;" placeholder="例如 D:\videos\source.mp4" spellcheck="false">
+        <div class="field-note" id="inf-source-info">未选择源视频：将按数据集帧循环生成。</div>
+
+        <label class="field-label">驱动音频 <span class="hint">留空 = 数据集特征 / 源视频原音轨</span></label>
+        <div style="display:flex; gap:8px;">
+          <select id="inf-audio-select" style="flex:1;"></select>
+          <button class="btn btn-ghost btn-sm" onclick="document.getElementById('inf-audio-file').click()" title="上传音频">
+            <svg><use href="#i-upload"/></svg>
+          </button>
+          <input id="inf-audio-file" type="file" accept="audio/*,.wav,.mp3,.m4a,.flac" style="display:none">
+        </div>
+        <input id="inf-audio-path" type="text" style="margin-top:6px;" placeholder="例如 D:\audio\drive.wav" spellcheck="false">
+        <div class="field-note" id="inf-audio-info">未选择外部音频：使用数据集 aud_wav2lip512.npy 与源视频音轨。</div>
+
+        <div class="row3" style="margin-top:4px;">
+          <div>
+            <label class="field-label">参考帧模式</label>
+            <select id="inf-ref">
+              <option value="auto" selected>auto（自动选清晰正面参考，零抖动）</option>
+              <option value="random">random（随机参考，训练一致）</option>
+              <option value="fixed">fixed（固定参考）</option>
+              <option value="self">self（自身模糊）</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">贴回融合</label>
+            <select id="inf-blend">
+              <option value="soft" selected>soft（凸包软融合）</option>
+              <option value="rect">rect（矩形）</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">编码器</label>
+            <select id="inf-encoder">
+              <option value="nvenc" selected>NVENC（快）</option>
+              <option value="x264">libx264（兼容）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row3">
+          <div><label class="field-label">颜色匹配 <span class="hint">1=开</span></label><input id="inf-color" type="number" value="1.0" step="0.1" min="0" max="1"></div>
+          <div><label class="field-label">锐化</label><input id="inf-sharpen" type="number" value="0.0" step="0.1" min="0" max="1.5"></div>
+          <div><label class="field-label">细节注入</label><input id="inf-detail" type="number" value="0.0" step="0.1" min="0" max="1.5"></div>
+        </div>
+        <div class="row3">
+          <div><label class="field-label">输出宽度 <span class="hint">0=原分辨率</span></label><input id="inf-width" type="number" value="0" min="0" step="160"></div>
+          <div><label class="field-label">最大帧数 <span class="hint">0=全部</span></label><input id="inf-maxframes" type="number" value="0" min="0" step="50"></div>
+          <div><label class="field-label">CRF</label><input id="inf-crf" type="number" value="16" min="12" max="30"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="inf-start" onclick="startInfer()">
+            <svg><use href="#i-play"/></svg>开始推理
+          </button>
+          <button class="btn btn-danger" onclick="stopJob()">
+            <svg><use href="#i-stop"/></svg>停止
+          </button>
+        </div>
+        <div class="field-note" id="inf-cfg-note">推理会先转码音频、提取 Wav2Lip512 特征，再逐帧生成并 NVENC 编码。</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title"><span class="num">02</span>成片预览与测速</div>
+          <span class="badge-soft" id="inf-state-badge">就绪</span>
+        </div>
+        <div class="kpis" style="grid-template-columns:repeat(3,1fr);">
+          <div class="kpi"><div class="k">渲染速度</div><div class="v" id="inf-fps">—</div><div class="s" id="inf-fps-sub">—</div></div>
+          <div class="kpi"><div class="k">已用时间</div><div class="v" id="inf-elapsed">—</div><div class="s">elapsed</div></div>
+          <div class="kpi"><div class="k">输出大小</div><div class="v" id="inf-size">—</div><div class="s">file size</div></div>
+        </div>
+        <div class="video-frame" style="margin-top:12px;">
+          <video id="player" controls preload="metadata" playsinline></video>
+          <div class="player-empty" id="player-empty">
+            <svg><use href="#i-film"/></svg>
+            <span id="player-empty-text">推理完成后自动加载成片</span>
+          </div>
+        </div>
+        <div class="out-meta">
+          <div class="out-path" id="inf-output-path">推理完成后自动加载最新产物</div>
+          <a id="inf-download" class="btn btn-ghost btn-sm hidden" href="#" download>
+            <svg><use href="#i-download"/></svg>下载
+          </a>
+        </div>
+        <div class="section-label">最近推理产物</div>
+        <div class="result-list" id="recent-results"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ 日志 ══════════ -->
+  <section class="console" style="margin-top:18px;">
+    <div class="console-head">
+      <div class="console-title"><span class="live-dot" id="live-dot"></span>实时运行日志
+        <span class="badge-soft" id="log-count">0 行</span>
+      </div>
+      <div class="console-tools">
+        <select id="log-level" onchange="renderLogs()">
+          <option value="all">全部日志</option>
+          <option value="error">仅错误 / 警告</option>
+        </select>
+        <input id="log-q" type="text" placeholder="过滤关键字" oninput="renderLogs()" spellcheck="false">
+        <label class="check"><input type="checkbox" id="log-autoscroll" checked> 自动滚动</label>
+        <button class="btn btn-ghost btn-sm" onclick="copyLogs()">复制</button>
+        <button class="btn btn-ghost btn-sm" onclick="downloadLogs()">下载</button>
+      </div>
+    </div>
+    <div id="live-logs" class="logs"><div class="empty">等待任务启动…</div></div>
+    <div class="console-foot">
+      <span id="log-foot-left">任务日志会同时写入 EchoFace/runtime/logs/</span>
+      <span id="log-foot-right">—</span>
+    </div>
+    <details id="error-box" class="errbox hidden" style="margin:0 16px 14px;">
+      <summary>错误详情</summary>
+      <pre id="error-text"></pre>
+    </details>
+  </section>
+</main>
+
+<div id="toast-wrap" class="toast-wrap"></div>
+<div id="chart-tip" class="chart-tip"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

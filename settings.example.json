@@ -1,0 +1,7 @@
+{
+  "_comment": "复制为 settings.json 可覆盖默认路径；相对路径按 EchoFace 根目录解析。默认完全自包含在 ./data、./tools、./assets。",
+  "data_root": "./data",
+  "python": "",
+  "ffmpeg": "",
+  "insightface_root": ""
+}

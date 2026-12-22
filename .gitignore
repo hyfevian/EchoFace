@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+env/
+
+# Local config & runtime data
+settings.json
+runtime/uploads/*
+!runtime/uploads/.gitkeep
+runtime/cache/*
+!runtime/cache/.gitkeep
+runtime/logs/*
+!runtime/logs/.gitkeep
+runtime/server_url.txt
+
+# Training / inference outputs
+data/dataset/*
+!data/dataset/.gitkeep
+data/checkpoint/*
+!data/checkpoint/.gitkeep
+data/result/*
+!data/result/.gitkeep
+
+# Bundled model weights / third-party binaries (download separately, see README)
+assets/**
+!assets/README.md
+tools/ffmpeg/bin/**
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
