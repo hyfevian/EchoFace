@@ -4,6 +4,7 @@ title EchoFace
 cd /d "%~dp0"
 
 if not defined ECHOFACE_PORT set "ECHOFACE_PORT=7888"
+if not defined TORCH_HOME set "TORCH_HOME=%~dp0runtime\torch_cache"
 
 set "PYTHON=%ECHOFACE_PYTHON%"
 if not defined PYTHON if exist "%~dp0env\python.exe" set "PYTHON=%~dp0env\python.exe"

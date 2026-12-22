@@ -13,6 +13,8 @@ runtime/cache/*
 !runtime/cache/.gitkeep
 runtime/logs/*
 !runtime/logs/.gitkeep
+runtime/torch_cache/*
+!runtime/torch_cache/.gitkeep
 runtime/server_url.txt
 
 # Training / inference outputs
